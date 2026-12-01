@@ -1,34 +1,56 @@
-# PTMI
+<h1 align="center">PTMI</h1>
 
-**Patient Treatment Management Interface**
+<p align="center">
+  <strong>Patient Treatment Management Interface</strong>
+</p>
 
+<p align="center">
+  A responsive interface for browsing and previewing sample treatment records.
+</p>
+
+<p align="center">
 Version: 1.0.0
+</p>
 
-PTMI is a responsive, client-side interface for browsing sample treatment records. Users can filter records by treatment type and preview treatment details in a form. Form entries are not saved or added to the record list.
+<p align="center">
+  <img alt="React" src="https://img.shields.io/badge/-React-61DAFB?style=flat-square&logo=react&logoColor=111827" />
+  <img alt="JavaScript" src="https://img.shields.io/badge/-JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=111827" />
+  <img alt="Vite" src="https://img.shields.io/badge/-Vite-646CFF?style=flat-square&logo=vite&logoColor=white" />
+  <img alt="CSS" src="https://img.shields.io/badge/-CSS-663399?style=flat-square&logo=css&logoColor=white" />
+</p>
+
+<p align="center">
+  <a href="https://github.com/abdukabirov/PTMI/releases/latest">Latest Release</a>
+  &nbsp;|&nbsp;
+  <a href="CHANGELOG.md">Changelog</a>
+</p>
+
+## Overview
+
+PTMI is a client-side demonstration interface for browsing sample treatment records. It provides a treatment-type filter and a form for validating and previewing an entry.
 
 ## Features
 
-- Browse six sample treatment records, including each record's ID, type, name and start date.
-- Filter records by treatment type and see the number of matching results.
-- Enter treatment details, receive validation when a field is missing, and preview a completed entry.
-- Clear the form and preview.
-- Use a responsive layout with horizontally scrollable treatment cards on smaller screens and a two-column layout on desktop.
+- Browse six sample treatment records in information cards.
+- Filter by treatment type and see the matching result count.
+- Review each card's ID, treatment type, name and start date.
+- Validate the form's required fields and preview a completed treatment entry.
+- Use a two-column desktop layout or horizontally scrollable cards on smaller screens.
 
-## Technology
+## Technology stack
 
-- React 19
-- Vite 8
-- JavaScript ES modules and CSS
-- Node.js built-in test runner
+| Area | Technology |
+| --- | --- |
+| Interface | React 19, JavaScript ES modules and CSS |
+| Development and build | Vite 8 |
+| Tests | Node.js 24 and the built-in `node:test` runner |
 
 ## Getting started
 
-### Prerequisites
+Use Node.js 24 to match the release workflow. npm is included with Node.js.
 
-- Node.js 24.15 or later
-- npm, included with Node.js
-
-### Install and run
+1. Clone the repository.
+2. Install dependencies and start the development server.
 
 ```bash
 git clone https://github.com/abdukabirov/PTMI.git
@@ -37,43 +59,44 @@ npm ci
 npm run dev
 ```
 
-Open the local URL printed by Vite, normally `http://localhost:5173`.
+Open the local URL printed by Vite, usually `http://localhost:5173`.
 
 ## Available scripts
 
 | Command | Description |
 | --- | --- |
 | `npm run dev` | Start the Vite development server. |
-| `npm test` | Run the Node.js test suite. |
+| `npm test` | Run the tests with Node.js's built-in test runner. |
 | `npm run build` | Create the production build in `dist/`. |
 | `npm run preview` | Serve the production build locally; run `npm run build` first. |
 
 ## Project structure
 
-```text
-src/
-  App.jsx                    Application layout and treatment-type filtering
-  components/                Header, filter, record list, cards and entry form
-  data/treatments.js         Six sample treatment records
-  utils/formatDate.js        ISO date display formatting
-  index.css                  Responsive application styles
-  main.jsx                   React application entry point
-tests/
-  formatDate.test.js         Date-formatting tests
-scripts/
-  update-release-files.mjs   Synchronise the README version during releases
-```
+| Path | Purpose |
+| --- | --- |
+| `src/` | Application interface, sample records, styles and utilities. |
+| `src/components/` | Reusable treatment cards, filters, form and layout components. |
+| `src/data/treatments.js` | Six bundled sample treatment records. |
+| `src/utils/` | Date-formatting helper. |
+| `tests/` | Tests run by Node.js's built-in test runner. |
+| `scripts/update-release-files.mjs` | Updates the README version marker during a release. |
+| `.github/workflows/release.yml` | Validates and releases changes pushed to `main`. |
 
-## Data and configuration
+## Data and limitations
 
-The records are defined in `src/data/treatments.js`. There is no backend, API, database or persistence layer. Entries submitted through the form are only displayed in the current page state. The application does not require environment variables.
+- The interface includes six bundled demonstration records across four treatment types.
+- There is no backend, API, database or persistence layer.
+- Form entries are validated and previewed in the current page only; they are not saved or added to the records.
+- Do not enter real patient or other sensitive information.
 
-## Development and testing
+## Testing and releases
 
-Run `npm test` and `npm run build` before submitting changes. The test suite uses Node.js's built-in test runner; no separate test framework is required. There is no lint script configured.
+The current test suite uses `node:test` and covers date formatting. Run `npm test` and `npm run build` before submitting changes.
 
-## Releases
+PTMI uses Conventional Commits and semantic-release on `main`. The release workflow runs tests and a production build, then updates the package version, this README's `Version` marker and the [Changelog](CHANGELOG.md) before creating a GitHub Release. PTMI is not published to npm.
 
-PTMI uses Conventional Commits and semantic-release to determine Semantic Versioning updates. A push to `main` runs tests and a production build before semantic-release creates a version tag and GitHub Release. Release commits update `package.json`, `package-lock.json`, this README version field and [CHANGELOG.md](CHANGELOG.md). The package is not published to npm.
+Browse all [GitHub Releases](https://github.com/abdukabirov/PTMI/releases) or read the [Changelog](CHANGELOG.md).
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for commit conventions and [CHANGELOG.md](CHANGELOG.md) for release history.
+## License
+
+Licensed under the [MIT License](LICENSE).
