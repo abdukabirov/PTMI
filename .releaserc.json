@@ -131,7 +131,7 @@
             },
             {
               "type": "chore",
-              "section": "Maintenance",
+              "section": null,
               "hidden": true
             }
           ]
