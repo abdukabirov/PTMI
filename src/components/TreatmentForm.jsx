@@ -1,146 +1,83 @@
 import { useState } from 'react';
-import { formatDate } from '../utils/formatDate.js';
 
-const emptyForm = {
-  id: '',
-  type: '',
-  name: '',
-  startDate: '',
-};
+const emptyForm = { id: '', type: '', name: '', startDate: '' };
 
-// Collects and displays a treatment entry without saving it.
-function TreatmentForm() {
-  const [formData, setFormData] = useState(emptyForm);
-  const [submittedTreatment, setSubmittedTreatment] = useState(null);
+function TreatmentForm({ initial, onSave, onCancel, busy }) {
+  const [form, setForm] = useState(initial ?? emptyForm);
   const [error, setError] = useState('');
 
-  // Updates the field that was edited.
-  const handleChange = (event) => {
+  function change(event) {
     const { name, value } = event.target;
-    setFormData((previous) => ({ ...previous, [name]: value }));
-  };
+    setForm(previous => ({ ...previous, [name]: value }));
+    setError('');
+  }
 
-  // Validates the form and displays the entered treatment.
-  const handleDisplay = (event) => {
+  function clear() {
+    setForm(emptyForm);
+    setError('');
+    onCancel();
+  }
+
+  async function submit(event) {
     event.preventDefault();
-
-    const allFieldsFilled = Object.values(formData).every((value) => value.trim() !== '');
-    if (!allFieldsFilled) {
-      setError('Please complete all four fields before displaying the treatment.');
+    if (busy) return;
+    if (Object.values(form).some(value => !value.trim())) {
+      setError('Complete all four fields.');
       return;
     }
-
-    setError('');
-    setSubmittedTreatment(formData);
-  };
-
-  // Resets the form, result, and validation message.
-  const handleClear = () => {
-    setFormData(emptyForm);
-    setSubmittedTreatment(null);
-    setError('');
-  };
+    if (!/^[A-Za-z0-9_-]{1,32}$/.test(form.id.trim())) {
+      setError('Use letters, digits, hyphens or underscores for the ID.');
+      return;
+    }
+    try {
+      await onSave(form);
+      setForm(emptyForm);
+      setError('');
+    } catch (error) {
+      setError(error.message);
+    }
+  }
 
   return (
     <section className="panel" aria-labelledby="form-heading">
-      <h2 id="form-heading" className="panel__title">Enter Treatment Details</h2>
-
-      <form onSubmit={handleDisplay} noValidate>
-        <div className="form-grid">
-          <div className="field">
-            <label htmlFor="treatment-id" className="field__label">Treatment ID</label>
-            <input
-              id="treatment-id"
-              name="id"
-              type="text"
-              className="field__control"
-              placeholder="e.g. T008"
-              value={formData.id}
-              onChange={handleChange}
-            />
-          </div>
-
-          <div className="field">
-            <label htmlFor="treatment-type" className="field__label">Treatment Type</label>
-            <input
-              id="treatment-type"
-              name="type"
-              type="text"
-              className="field__control"
-              placeholder="e.g. Physiotherapy"
-              value={formData.type}
-              onChange={handleChange}
-            />
-          </div>
-
-          <div className="field field--wide">
-            <label htmlFor="treatment-name" className="field__label">Treatment Name</label>
-            <input
-              id="treatment-name"
-              name="name"
-              type="text"
-              className="field__control"
-              placeholder="e.g. Shoulder Strengthening Course"
-              value={formData.name}
-              onChange={handleChange}
-            />
-          </div>
-
-          <div className="field">
-            <label htmlFor="treatment-date" className="field__label">Start Date</label>
-            <input
-              id="treatment-date"
-              name="startDate"
-              type="date"
-              className="field__control"
-              value={formData.startDate}
-              onChange={handleChange}
-            />
-          </div>
-        </div>
-
-        {error && (
-          <p className="form-error" role="alert">
-            {error}
-          </p>
-        )}
-
+      <h2 id="form-heading" className="panel__title">
+        {initial ? 'Edit Treatment' : 'Add New Treatment'}
+      </h2>
+      <form onSubmit={submit} noValidate>
+        <fieldset disabled={busy} className="form-grid">
+          <label className="field">
+            <span className="field__label">Treatment ID</span>
+            <input className="field__control" name="id" value={form.id}
+              onChange={change} readOnly={Boolean(initial)} maxLength={32}
+              placeholder="e.g. TR-007" required />
+          </label>
+          <label className="field">
+            <span className="field__label">Treatment Type</span>
+            <input className="field__control" name="type" value={form.type}
+              onChange={change} maxLength={60} autoFocus={Boolean(initial)}
+              placeholder="e.g. Physiotherapy" required />
+          </label>
+          <label className="field">
+            <span className="field__label">Treatment Name</span>
+            <input className="field__control" name="name" value={form.name}
+              onChange={change} maxLength={120} placeholder="e.g. Knee rehabilitation" required />
+          </label>
+          <label className="field">
+            <span className="field__label">Start Date</span>
+            <input className="field__control" type="date" name="startDate"
+              value={form.startDate} onChange={change} required />
+          </label>
+        </fieldset>
+        {error && <p className="form-error" role="alert">{error}</p>}
         <div className="button-row">
-          <button type="submit" className="btn btn--primary">
-            Display Treatment
+          <button disabled={busy} className="btn btn--primary" type="submit">
+            {initial ? 'Save Changes' : 'Add Treatment'}
           </button>
-          <button type="button" className="btn btn--secondary" onClick={handleClear}>
-            Clear
+          <button disabled={busy} className="btn btn--secondary" type="button" onClick={clear}>
+            {initial ? 'Cancel' : 'Clear'}
           </button>
         </div>
       </form>
-
-      {submittedTreatment && (
-        <div className="result" aria-live="polite">
-          <h3 className="result__title">Entered Treatment</h3>
-          <dl className="result__list">
-            <div className="result__row">
-              <dt>Treatment ID</dt>
-              <dd>{submittedTreatment.id}</dd>
-            </div>
-            <div className="result__row">
-              <dt>Treatment Type</dt>
-              <dd>{submittedTreatment.type}</dd>
-            </div>
-            <div className="result__row">
-              <dt>Treatment Name</dt>
-              <dd>{submittedTreatment.name}</dd>
-            </div>
-            <div className="result__row">
-              <dt>Start Date</dt>
-              <dd>{formatDate(submittedTreatment.startDate)}</dd>
-            </div>
-          </dl>
-          <p className="result__note">
-            This entry is displayed only and has not been added to the treatment records.
-          </p>
-        </div>
-      )}
     </section>
   );
 }

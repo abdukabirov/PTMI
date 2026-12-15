@@ -1,31 +1,20 @@
-import TreatmentCard from "./TreatmentCard.jsx";
+import TreatmentCard from './TreatmentCard.jsx';
 
-// Renders the filtered treatment records.
-function TreatmentList({ treatments }) {
+function TreatmentList({ treatments, onEdit, onDelete, disabled }) {
   return (
     <section className="panel" aria-labelledby="records-heading">
-      <h2 id="records-heading" className="panel__title">
-        Treatment Records
-      </h2>
-
+      <h2 id="records-heading" className="panel__title">Treatment Records</h2>
       {treatments.length === 0 ? (
-        <p className="empty">No treatments found for this type.</p>
+        <p className="empty">No treatments found.</p>
       ) : (
-        <>
-          <ul className="card-grid">
-            {treatments.map((treatment) => (
-              <TreatmentCard
-                key={treatment.id}
-                id={treatment.id}
-                type={treatment.type}
-                name={treatment.name}
-                startDate={treatment.startDate}
-              />
-            ))}
-          </ul>
-          <p className="swipe-hint">Swipe left to see more →</p>
-        </>
+        <ul className="card-grid">
+          {treatments.map(record => (
+            <TreatmentCard key={record.id} record={record}
+              onEdit={onEdit} onDelete={onDelete} disabled={disabled} />
+          ))}
+        </ul>
       )}
+      {treatments.length > 3 && <p className="swipe-hint">Swipe left to see more →</p>}
     </section>
   );
 }

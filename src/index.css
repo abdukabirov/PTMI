@@ -150,7 +150,11 @@ p {
 
 .form-grid {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
   gap: 0.85rem;
 }
 
@@ -279,45 +283,59 @@ p {
   color: var(--colour-text-muted);
 }
 
-/* ---------- Displayed entry ---------- */
-.result {
-  margin-top: 1.25rem;
-  padding: 0.9rem;
-  background: var(--colour-primary-light);
-  border-radius: 8px;
+.field, .layout__form, .card {
+  min-width: 0;
 }
 
-.result__title {
-  font-size: 1rem;
-  margin-bottom: 0.5rem;
-}
-
-.result__list {
-  margin: 0;
-}
-
-.result__row {
+.card {
+  overflow-wrap: anywhere;
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.25rem 0.75rem;
-  padding: 0.35rem 0;
-  border-bottom: 1px solid rgba(0, 0, 0, 0.2);
+  flex-direction: column;
 }
 
-.result__row dt {
-  min-width: 8.5rem;
+.card-actions {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: auto;
+  padding-top: 0.5rem;
+}
+
+.card-actions button {
+  min-height: 44px;
+  padding: 0 0.9rem;
+  font: inherit;
+  font-size: 0.9rem;
   font-weight: 600;
+  border: 1px solid var(--colour-border);
+  background: white;
+  border-radius: 7px;
+  cursor: pointer;
 }
 
-.result__row dd {
-  margin: 0;
-  word-break: break-word;
+.card-actions button:last-child {
+  color: var(--colour-error);
 }
 
-.result__note {
-  margin-top: 0.6rem;
-  font-size: 0.82rem;
-  color: var(--colour-text-muted);
+.card-actions button:hover {
+  background: var(--colour-primary-light);
+}
+
+button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+input[readonly] {
+  background: var(--colour-bg);
+}
+
+.notice:not(:empty) {
+  margin-top: 0.75rem;
+  padding: 0.75rem 1rem;
+  color: #135138;
+  background: #e1f4ea;
+  border-radius: 8px;
+  font-weight: 600;
 }
 
 /* ---------- Computer (>= 960px) ---------- */
@@ -344,7 +362,7 @@ p {
     grid-template-rows: none;
     grid-auto-flow: row;
     grid-auto-columns: auto;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     overflow-x: visible;
     scroll-snap-type: none;
     padding-bottom: 0;
