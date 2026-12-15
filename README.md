@@ -40,19 +40,16 @@ Use Add Treatment to save all four fields. IDs are unique and remain fixed durin
 
 ## Development
 
-Vite proxies `/api` to Express. The test suite covers dates, HTTP requests, validation and persistence using isolated databases.
+Vite proxies `/api` to Express.
 
 | Command | Description |
 | --- | --- |
 | `npm run dev` | Start the Vite development server. |
 | `npm run server` | Initialise SQLite and start the API. |
-| `npm test` | Run the tests. |
 | `npm run build` | Create the production build in `dist/`. |
 | `npm run preview` | Serve the production build locally after running `npm run build`. |
 
 See [the React components](src/components/), [API routes](server/routes/treatments.js) and [schema and seed data](server/sql/).
-
-GitHub Actions runs the tests and production build on pushes to `main`.
 
 ## License
 

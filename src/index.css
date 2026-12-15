@@ -226,6 +226,9 @@ p {
 }
 
 .card {
+  display: flex;
+  flex-direction: column;
+  overflow-wrap: anywhere;
   padding: 0.85rem;
   border: 1px solid var(--colour-border);
   border-radius: 8px;
@@ -285,12 +288,6 @@ p {
 
 .field, .layout__form, .card {
   min-width: 0;
-}
-
-.card {
-  overflow-wrap: anywhere;
-  display: flex;
-  flex-direction: column;
 }
 
 .card-actions {
